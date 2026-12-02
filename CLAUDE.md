@@ -6,6 +6,17 @@ This repo builds AIPM, a program-manager agent over my other Claude Code repos. 
 
 Phase 1 (scaffold). Work only on unchecked items in `docs/roadmap.md` under Phase 1 unless told otherwise. Tick items off in the roadmap as they are done.
 
+## Building with Spec Kit
+
+AIPM is built with [Spec Kit](https://github.com/github/spec-kit) 1.2.3. `.specify/` holds its templates and scripts; the `/speckit-*` skills are in `.claude/skills/`. `docs/progress.md` says where the work stands and which task is next.
+
+- One roadmap item is one Spec Kit feature, on its own `feat/<item>` branch.
+- The cycle is `/speckit-specify`, `/speckit-clarify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`, then `/speckit-implement` and `/speckit-converge` until converge adds nothing.
+- Every spec names the roadmap item and the `docs/architecture.md` sections it implements.
+- The PR carries the spec folder, the code and tests, the roadmap tick, and any `docs/architecture.md` update.
+- Doc-only changes and small fixes skip Spec Kit.
+- **I run every Spec Kit step myself** — the skills are installed with `disable-model-invocation: true`, so don't try to start one. Tell me what the step does, what it writes, what to review, and the exact command to type; then wait.
+
 ## Working rules
 
 - Every change, docs included, goes on a feature branch and reaches `main` only through a pull request. Never commit directly to `main`. I merge PRs.

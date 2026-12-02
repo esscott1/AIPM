@@ -27,6 +27,7 @@ Goal: one PM session can drive one adopted team end to end.
 
 - [x] Decide where the fleet server runs: native Windows
 - [x] Windows prerequisites: Python 3.12+, Git for Windows (Git Bash), `claude` and `gh` signed in on Windows (`uv run python -m fleet.doctor`)
+- [ ] Build with Spec Kit: `.specify/` and the `/speckit-*` skills are installed; the constitution (`.specify/memory/constitution.md`) is still the unfilled template, and one spec per roadmap item follows
 - [ ] `CLAUDE.md` gains the PM role, approval gates and "never edit project code" rule
 - [ ] `evals/` with the two tiers documented in `evals/README.md`, and fixture repos under `evals/fixtures/`. Evals land with the feature they test, never in a phase of their own (see [architecture.md](architecture.md), Evaluating AIPM itself)
 - [ ] Tier 1 evals against `fake_claude`: brief assembly per framework, report-schema enforcement, paused dispatch queues, one job per project, mode ceiling
