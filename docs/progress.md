@@ -1,6 +1,6 @@
 # AIPM progress and open tasks
 
-As of 2026-10-25. Read this, then [architecture.md](architecture.md) and [roadmap.md](roadmap.md), before picking up a task. The roadmap is the source of truth for scope. This file says where the work stands, how it is being done, and which tasks are open.
+As of 2026-12-02. Read this, then [architecture.md](architecture.md) and [roadmap.md](roadmap.md), before picking up a task. The roadmap is the source of truth for scope. This file says where the work stands, how it is being done, and which tasks are open.
 
 ## Where things stand
 
@@ -12,12 +12,14 @@ As of 2026-10-25. Read this, then [architecture.md](architecture.md) and [roadma
   - the structured report;
   - `.mcp.json`;
   - the Windows prerequisites doctor.
-- **Phases 2–5:** not started.
-- **Last merged PR:** #8, on 2026-10-25. It settled three decisions:
-  - Adopting a repo only registers it and never changes it.
-  - Every new team starts in a fresh session and reads the project's context docs.
-  - A dispatch to a paused project is refused and queued.
-- **In progress:** adopting GitHub Spec Kit to build the rest of Phase 1, on branch `feat/adopt-spec-kit` (PR A below). This file was added on that branch.
+- **Phases 2–7:** not started.
+- **Last merged PR:** #13, on 2026-10-27. Three doc PRs landed after #8 and widened the scope:
+  - **#11** added framework-aware dispatch, `inspect_project` (AIPM reads an adopted repo read-only), the independence rule, north stars, the enterprise architect function and the `portfolio/` tree — plus Phases 6 and 7.
+  - **#12** dropped the "Later" placeholder from `CLAUDE.md`.
+  - **#13** added *Evaluating AIPM itself*: AIPM's own evals in `evals/`, split Tier 1 (against `fake_claude`) and Tier 2 (against real `claude -p`), with eval items seeded into the phase of the feature each one tests.
+- **#8's three decisions still hold:** adoption only registers a repo and never changes it; every new team starts in a fresh session and reads the project's context docs; a dispatch to a paused project is refused and queued.
+- **Nothing was committed between 2026-10-27 and 2026-12-02.** Work resumed by landing Spec Kit on `main`.
+- **Gap this table doesn't yet cover:** PR #13 added five eval items to Phase 1 (`evals/` scaffolding, the Tier 1 suite, and Tier 2 evals for brief compliance, the PM role and reconcile briefing). They are in `roadmap.md` but have no row below. Decide whether they become Spec Kit features of their own or ride along with the tasks they test.
 
 ## How the remaining Phase 1 work is being built
 
@@ -64,7 +66,7 @@ Do them in order. Each needs the one before it merged.
 
 | # | Task | Branch | Status | Needs the owner |
 | --- | --- | --- | --- | --- |
-| A | Adopt Spec Kit (no code changes) | `feat/adopt-spec-kit` | In progress: init done, constitution next | Yes, at every Spec Kit step, and to merge |
+| A | Adopt Spec Kit (no code changes) | `feat/spec-kit-on-main` | In progress: init and docs on `main`; **constitution next** | Yes, to run `/speckit-constitution`, and to merge |
 | 1 | `reconcile` (diffs since the `last_seen_commit` adoption wrote) | `feat/reconcile` | Not started | Spec Kit steps, merge |
 | 2 | `pause` / `resume` and the queue | `feat/pause-resume` | Not started | Spec Kit steps, merge |
 | 3 | `/adopt-project`, `/retire-project`, `context_docs`, fresh-start orientation, `last_seen_commit` written at adoption | `feat/adopt-project` | Not started | Spec Kit steps, merge |
@@ -80,17 +82,15 @@ Do them in order. Each needs the one before it merged.
    - adds `.claude/settings.local.json` to `.gitignore`;
    - changes no other tracked file;
    - the PowerShell scripts that came along are unused, since `.specify/integration.json` says `script: py`.
-3. [ ] **Next: the constitution.** The owner runs `/speckit-constitution` with the text below, and the agent reviews the result.
+3. [ ] **Next: the constitution.** `.specify/memory/constitution.md` is still the unfilled template, with `[PROJECT_NAME]` placeholders. The owner runs `/speckit-constitution` with the text below, and the agent reviews the result.
    - Every principle must trace to `CLAUDE.md`, `architecture.md` or `roadmap.md`.
    - Remove any generic template principle the project never adopted, such as test-first or library-first.
-4. [ ] Add a short "Building with Spec Kit" section to `CLAUDE.md`, leaving the rest unchanged:
-   - one roadmap item per Spec Kit feature, on a `feat/<item>` branch;
-   - the PR carries the spec, code, tests, roadmap tick and any `architecture.md` update;
-   - small fixes and doc-only changes skip Spec Kit.
-5. [ ] `roadmap.md`: add a ticked Phase 1 item, "Build with Spec Kit (constitution, one spec per item)".
-6. [ ] `memory.md`: add why AIPM uses Spec Kit, the init choices in step 2, and the environment notes below.
-7. [ ] Run `uv run pytest`. It should pass unchanged.
-8. [ ] Push, open the PR. The owner merges, then says "clean up".
+   - The text below predates PRs #11–#13, so add the rules they settled: AIPM reads adopted repos read-only and never writes to them; the independence rule binds review order; enterprise architect recommendations are advisory.
+4. [x] "Building with Spec Kit" section added to `CLAUDE.md`.
+5. [x] `roadmap.md`: Phase 1 item "Build with Spec Kit" added, unticked — Spec Kit is installed but the constitution isn't written.
+6. [x] `memory.md`: why AIPM uses Spec Kit, the init choices in step 2, and the environment notes below.
+7. [x] `uv run pytest` passes unchanged.
+8. [x] PR opened against `main`. The owner merges, then says "clean up".
 
 **The text for step 3:**
 ```
