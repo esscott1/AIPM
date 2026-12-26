@@ -1,6 +1,6 @@
 # AIPM progress and open tasks
 
-As of 2026-12-02. Read this, then [architecture.md](architecture.md) and [roadmap.md](roadmap.md), before picking up a task. The roadmap is the source of truth for scope. This file says where the work stands, how it is being done, and which tasks are open.
+As of 2026-12-25. Read this, then [architecture.md](architecture.md) and [roadmap.md](roadmap.md), before picking up a task. The roadmap is the source of truth for scope. This file says where the work stands, how it is being done, and which tasks are open.
 
 ## Where things stand
 
@@ -66,7 +66,7 @@ Do them in order. Each needs the one before it merged.
 
 | # | Task | Branch | Status | Needs the owner |
 | --- | --- | --- | --- | --- |
-| A | Adopt Spec Kit (no code changes) | `feat/spec-kit-on-main` | In progress: init and docs on `main`; **constitution next** | Yes, to run `/speckit-constitution`, and to merge |
+| A | Adopt Spec Kit (no code changes) | `feat/spec-kit-on-main`, then `docs/constitution` | Done once the constitution PR merges | Merge |
 | 1 | `reconcile` (diffs since the `last_seen_commit` adoption wrote) | `feat/reconcile` | Not started | Spec Kit steps, merge |
 | 2 | `pause` / `resume` and the queue | `feat/pause-resume` | Not started | Spec Kit steps, merge |
 | 3 | `/adopt-project`, `/retire-project`, `context_docs`, fresh-start orientation, `last_seen_commit` written at adoption | `feat/adopt-project` | Not started | Spec Kit steps, merge |
@@ -82,20 +82,12 @@ Do them in order. Each needs the one before it merged.
    - adds `.claude/settings.local.json` to `.gitignore`;
    - changes no other tracked file;
    - the PowerShell scripts that came along are unused, since `.specify/integration.json` says `script: py`.
-3. [ ] **Next: the constitution.** `.specify/memory/constitution.md` is still the unfilled template, with `[PROJECT_NAME]` placeholders. The owner runs `/speckit-constitution` with the text below, and the agent reviews the result.
-   - Every principle must trace to `CLAUDE.md`, `architecture.md` or `roadmap.md`.
-   - Remove any generic template principle the project never adopted, such as test-first or library-first.
-   - The text below predates PRs #11–#13, so add the rules they settled: AIPM reads adopted repos read-only and never writes to them; the independence rule binds review order; enterprise architect recommendations are advisory.
+3. [x] Constitution v1.0.0 written (`docs/constitution`). It covers the AIPM codebase and AIPM's behavior only; rules for managed projects live in each project. At the owner's request the agent wrote it to the `/speckit-constitution` format instead of the owner running the step.
 4. [x] "Building with Spec Kit" section added to `CLAUDE.md`.
-5. [x] `roadmap.md`: Phase 1 item "Build with Spec Kit" added, unticked — Spec Kit is installed but the constitution isn't written.
+5. [x] `roadmap.md`: Phase 1 item "Build with Spec Kit" added; ticked once the constitution was written.
 6. [x] `memory.md`: why AIPM uses Spec Kit, the init choices in step 2, and the environment notes below.
 7. [x] `uv run pytest` passes unchanged.
 8. [x] PR opened against `main`. The owner merges, then says "clean up".
-
-**The text for step 3:**
-```
-/speckit-constitution Write AIPM's constitution only from rules that already hold. First read CLAUDE.md, all of docs/architecture.md and all of docs/roadmap.md. Principles: (1) Architecture and roadmap first: every spec and plan reads docs/architecture.md and docs/roadmap.md, names the architecture sections and the roadmap item it implements, and builds only what the roadmap's current phase holds. (2) Plans stay true: a feature that changes the design updates docs/architecture.md in the same PR, a feature that finishes a roadmap item ticks it in docs/roadmap.md, and a conflict with either doc is a mismatch to fix before coding. (3) Every change reaches main only through a pull request from a feature branch; the user merges. (4) The fleet server never reads, stores or forwards Claude or GitHub credentials; bypassPermissions is never used; secrets and runtime state (projects.yaml, fleet/sessions.json, fleet/jobs/, fleet/queue.json, .env) stay out of git. (5) Teams run through the unmodified claude CLI on Windows on the user's claude.ai sign-in; the fleet server is Python 3.12+; no Agent SDK library; no API key unless the user confirms twice. (6) Adopting a repo registers it and never changes it. Adoption writes last_seen_commit as the default branch's current commit. The default branch is whatever git reports (main, master, or another name); do not assume the name. job-search-assistant is its own repo, not inside ClaudeCowork. Precedence: if this constitution disagrees with CLAUDE.md, docs/architecture.md or docs/roadmap.md, those win and the constitution is corrected. Add no principle that isn't already true.
-```
 
 ### Notes for tasks 1–3
 
