@@ -23,7 +23,8 @@ sign-in, so GitHub alone cannot tell a human merge from an agent merge; this rul
 
 Each roadmap item MUST be built as one Spec Kit feature on its own `feat/<item>` branch. Every
 spec MUST name the roadmap item and the `docs/architecture.md` sections it implements, and build
-only what the roadmap's current phase holds. The owner runs every Spec Kit step. A phase's exit
+only what the roadmap's current phase holds. The owner runs every Spec Kit step on the AIPM repo;
+no agent starts or approves one, including a team AIPM dispatches. A phase's exit
 test MUST pass before the next phase starts. Doc-only changes and small fixes skip Spec Kit.
 
 Rationale: the owner adopted Spec Kit to know exactly what AIPM does, what it will not do, and
@@ -81,7 +82,9 @@ Rationale: AIPM holds no secrets it could leak, and spending stays capped by the
 AIPM MUST NOT impose its own constitution or process on a managed project, and MUST NOT
 reimplement or route around a project's framework. If a framework's gate blocks a task, the team
 reports it rather than bypassing it. Changing a project's framework is a task dispatched to its
-team.
+team. In a managed project, its team MAY run and approve that project's Spec Kit (or other
+framework) steps itself, as the project's own rules allow; Principle II's owner-runs-every-step
+rule applies only to the AIPM repo.
 
 Rationale: AIPM manages projects that run any framework; each project owns how it is built.
 
