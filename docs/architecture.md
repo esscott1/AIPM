@@ -147,6 +147,7 @@ A repo that runs a process framework has one way in, and AIPM uses it rather tha
 - `framework: none` means the team works to its `CLAUDE.md` alone.
 - AIPM never reimplements a framework's steps or routes around them. If a framework's gate blocks the task, the team reports that rather than bypassing it.
 - Changing or adding a project's framework is a task dispatched to its team, never an AIPM edit.
+- A team may run and approve its project's framework steps itself, end to end, as the project's own rules allow. On a Spec Kit project that means the `/speckit-*` skills are installed with model invocation enabled. The rule that I run every Spec Kit step is AIPM's own, for the AIPM repo only; it doesn't carry into managed projects. A repo whose framework only a human can step through (for example Spec Kit installed with `--no-model-invocation`) keeps that until a dispatched task changes it, and meanwhile the team reports the step it can't start.
 
 ### Pause and resume
 
